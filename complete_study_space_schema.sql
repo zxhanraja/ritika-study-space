@@ -607,3 +607,4 @@ COMMENT ON COLUMN study_goals.progress IS 'Goal completion percentage (0-100)';
 -- ✅ Optimized for single-user application
 -- ✅ No external dependencies for image storage
 
+

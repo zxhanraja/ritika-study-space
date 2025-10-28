@@ -5,19 +5,71 @@ import React from 'react';
 import { Page } from '../types';
 
 interface IconProps { className?: string; }
-// Redefine all icons to match the new style (simple line icons)
-const DashboardIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>);
-const TodoIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>);
-const NotesIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>);
-const TimerIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>);
-const ExamIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>);
-const PeriodicTableIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5A2.5 2.5 0 0020 5.5V3.935m-14 0A2.5 2.5 0 018.5 2h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5a2.5 2.5 0 012.5 2.5m-14 0V11a2 2 0 002 2h2m0-10.5a2.5 2.5 0 00-2.5-2.5" /></svg>);
-const SettingsIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.096 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>);
-const ProblemSolverIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.79 4 4 0 2.21-1.79 4-4 4-1.742 0-3.223-.835-3.772-2M12 18v-2M12 6V4" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>);
-const CalculatorIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM7 12h2m-2 4h2m4-4h2m-2 4h2m4-4h2m-2 4h2M5 10h14v10H5V10z" /></svg>);
-const UnitConverterIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>);
-const EquationBalancerIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l-6-2m0 0l-3 9" /></svg>);
-const DailyChallengeIcon: React.FC<IconProps> = ({ className }) => (<svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>);
+// Clean, semantic outline icons (Heroicons-like), matching each page
+const DashboardIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l9-9 9 9M4.5 10.5V21h15V10.5" />
+  </svg>
+);
+const TodoIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 11l3 3L20 6" />
+    <rect x="3" y="4" width="14" height="16" rx="2" ry="2" strokeWidth="2" />
+  </svg>
+);
+const NotesIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 6h8M8 10h8M8 14h5" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3h10l4 4v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+  </svg>
+);
+const ProblemSolverIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v4m0 10v4m7-7h-4M9 12H5m9.192-5.192l2.828-2.828M6.98 17.02l-2.828 2.828M17.02 17.02l2.828 2.828M6.98 6.98L4.152 4.152" />
+  </svg>
+);
+const DailyChallengeIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 7l7-4 7 4-7 4-7-4zm0 10l7-4 7 4" />
+  </svg>
+);
+const ExamIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3M5 8h14v12a2 2 0 01-2 2H7a2 2 0 01-2-2V8z" />
+  </svg>
+);
+const TimerIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3" />
+    <circle cx="12" cy="13" r="9" strokeWidth="2" />
+  </svg>
+);
+const PeriodicTableIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 2h12v6H6zM6 10h5v12H6zM13 10h5v5h-5zM13 17h5v5h-5z" />
+  </svg>
+);
+const CalculatorIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <rect x="4" y="3" width="16" height="18" rx="2" ry="2" strokeWidth="2" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7h8M8 11h2m0 4h0m4-4h2m0 4h0" />
+  </svg>
+);
+const UnitConverterIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 8h10M17 8l-3-3m3 3l-3 3M7 16h10M7 16l3-3m-3 3l3 3" />
+  </svg>
+);
+const EquationBalancerIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v2m-7 4l7 3 7-3M5 10l-2 4h6l-2-4m12 0l-2 4h6l-2-4M12 6v12" />
+  </svg>
+);
+const SettingsIcon: React.FC<IconProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.94 4a7.963 7.963 0 01-.34 2.24l2.03 1.58-2 3.46-2.39-1a7.978 7.978 0 01-3.88 2.25l-.36 2.54H9.99l-.36-2.54a7.978 7.978 0 01-3.88-2.25l-2.39 1-2-3.46 2.03-1.58A7.963 7.963 0 013.06 12c0-.77.11-1.52.31-2.24L1.34 8.18l2-3.46 2.39 1A7.978 7.978 0 019.61 3.47l.38-2.47h4.02l.38 2.47a7.978 7.978 0 013.88 2.25l2.39-1 2 3.46-2.03 1.58c.2.72.31 1.47.31 2.24z" />
+  </svg>
+);
 
 
 const navItems = [
@@ -61,7 +113,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isOpen, se
     setActivePage(page);
     // Close sidebar on mobile after navigation
     if (window.innerWidth < 1024) {
-      setIsOpen(false);
+    setIsOpen(false);
     }
   };
   
@@ -98,7 +150,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isOpen, se
 
         {/* Navigation */}
         <nav className="flex-1 space-y-2 overflow-y-auto custom-scrollbar">
-          <ul className="space-y-1">
+            <ul className="space-y-1">
             {navItems.map((item) => (
               <li key={item.id}>
                 <NavButton 
@@ -108,7 +160,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isOpen, se
                 />
               </li>
             ))}
-          </ul>
+            </ul>
         </nav>
 
         {/* Settings at bottom */}
