@@ -59,20 +59,65 @@ const NavButton: React.FC<{ item: { id: Page, icon: React.FC<IconProps> }, activ
 const Sidebar: React.FC<SidebarProps> = ({ activePage, setActivePage, isOpen, setIsOpen }) => {
   const handleNavClick = (page: Page) => {
     setActivePage(page);
-    setIsOpen(false);
+    // Close sidebar on mobile after navigation
+    if (window.innerWidth < 1024) {
+      setIsOpen(false);
+    }
   };
   
   return (
     <>
-      <div className={`fixed inset-0 bg-black/60 z-40 lg:hidden transition-opacity ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setIsOpen(false)} aria-hidden="true"></div>
-      <aside className={`fixed lg:relative inset-y-0 left-0 z-50 w-64 bg-brand-bg border-r border-brand-border flex-col p-4 transform transition-transform duration-300 ease-in-out lg:translate-x-0 ${isOpen ? 'translate-x-0 flex' : '-translate-x-full hidden lg:flex'}`}>
-        <nav className="flex-1 space-y-2">
-            <ul className="space-y-1">
-                {navItems.map((item) => <li key={item.id}><NavButton item={item} activePage={activePage} onClick={() => handleNavClick(item.id)} /></li>)}
-            </ul>
+      {/* Mobile overlay */}
+      <div 
+        className={`fixed inset-0 bg-black/60 z-40 lg:hidden transition-opacity duration-300 ${
+          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`} 
+        onClick={() => setIsOpen(false)} 
+        aria-hidden="true"
+      />
+      
+      {/* Sidebar */}
+      <aside className={`
+        fixed lg:relative inset-y-0 left-0 z-50 w-64 sm:w-72 bg-brand-bg border-r border-brand-border 
+        flex flex-col p-4 transform transition-transform duration-300 ease-in-out lg:translate-x-0
+        ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        ${isOpen ? 'flex' : 'hidden lg:flex'}
+      `}>
+        {/* Header for mobile */}
+        <div className="lg:hidden flex items-center justify-between mb-6 pb-4 border-b border-brand-border">
+          <h2 className="text-lg font-bold text-brand-text-primary">Menu</h2>
+          <button 
+            onClick={() => setIsOpen(false)}
+            className="p-2 text-brand-text-secondary hover:text-brand-text-primary hover:bg-brand-surface-light rounded-lg transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 space-y-2 overflow-y-auto custom-scrollbar">
+          <ul className="space-y-1">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <NavButton 
+                  item={item} 
+                  activePage={activePage} 
+                  onClick={() => handleNavClick(item.id)} 
+                />
+              </li>
+            ))}
+          </ul>
         </nav>
-        <div className="mt-auto">
-            <NavButton item={{ id: Page.Settings, icon: SettingsIcon }} activePage={activePage} onClick={() => handleNavClick(Page.Settings)} />
+
+        {/* Settings at bottom */}
+        <div className="mt-auto pt-4 border-t border-brand-border">
+          <NavButton 
+            item={{ id: Page.Settings, icon: SettingsIcon }} 
+            activePage={activePage} 
+            onClick={() => handleNavClick(Page.Settings)} 
+          />
         </div>
       </aside>
     </>

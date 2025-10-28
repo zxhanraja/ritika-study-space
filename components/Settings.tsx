@@ -2,15 +2,29 @@ import React, { useState, useEffect } from 'react';
 import type { Profile } from '../types';
 import { supabase } from '../services/supabase';
 
-const UserAvatar: React.FC<{ url?: string | null, size?: number }> = ({ url, size=24 }) => (
-    <div className={`w-${size} h-${size} rounded-full bg-brand-surface flex items-center justify-center overflow-hidden ring-2 ring-offset-2 ring-offset-brand-surface ring-brand-primary`}>
-        {url ? (
-            <img src={url} alt="User Avatar" className="w-full h-full object-cover" />
-        ) : (
-             <svg className={`w-${size/2} h-${size/2} text-brand-secondary`} fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"></path></svg>
-        )}
-    </div>
-);
+const UserAvatar: React.FC<{ url?: string | null, size?: number }> = ({ url, size = 16 }) => {
+    const sizeClass = size === 16 ? 'w-16 h-16' : size === 12 ? 'w-12 h-12' : 'w-8 h-8';
+    const iconSize = size === 16 ? 'w-8 h-8' : size === 12 ? 'w-6 h-6' : 'w-4 h-4';
+    
+    return (
+        <div className={`${sizeClass} rounded-full bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center overflow-hidden ring-2 ring-offset-2 ring-offset-brand-surface ring-brand-primary`}>
+            {url ? (
+                <img 
+                    src={url} 
+                    alt="User Avatar" 
+                    className="w-full h-full object-cover" 
+                    onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                    }}
+                />
+            ) : (
+                <svg className={`${iconSize} text-black`} fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"></path>
+                </svg>
+            )}
+        </div>
+    );
+};
 
 interface SettingsProps {
   profile: Profile | null;
@@ -40,28 +54,38 @@ const Settings: React.FC<SettingsProps> = ({ profile, onUpdateProfile }) => {
         const file = event.target.files?.[0];
         if (!file || !profile) return;
 
-        setIsUploading(true);
-        const fileExt = file.name.split('.').pop();
-        const filePath = `${profile.id}-${Date.now()}.${fileExt}`;
-
-        const { error: uploadError } = await supabase.storage
-            .from('avatars')
-            .upload(filePath, file);
-
-        if (uploadError) {
-            console.error("Avatar upload error:", uploadError);
-            alert("Failed to upload avatar.");
-            setIsUploading(false);
+        // Check file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            alert("File size must be less than 5MB");
             return;
         }
 
-        const { data } = supabase.storage.from('avatars').getPublicUrl(filePath);
-        const newAvatarUrl = data.publicUrl;
+        // Check file type
+        if (!file.type.startsWith('image/')) {
+            alert("Please select an image file");
+            return;
+        }
 
-        await onUpdateProfile({ avatar_url: newAvatarUrl });
-        setAvatarUrl(newAvatarUrl);
-        setIsUploading(false);
-        alert("Avatar updated!");
+        setIsUploading(true);
+
+        try {
+            // Convert to base64 for simple storage
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const base64String = e.target?.result as string;
+                if (base64String) {
+                    await onUpdateProfile({ avatar_url: base64String });
+                    setAvatarUrl(base64String);
+                    setIsUploading(false);
+                    alert("Avatar updated successfully!");
+                }
+            };
+            reader.readAsDataURL(file);
+        } catch (error) {
+            console.error("Avatar upload error:", error);
+            alert("Failed to upload avatar. Please try again.");
+            setIsUploading(false);
+        }
     };
 
     if (!profile) {

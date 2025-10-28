@@ -20,7 +20,7 @@ import Calculator from './components/Calculator';
 import UnitConverter from './components/UnitConverter';
 import EquationBalancer from './components/EquationBalancer';
 import DailyChallenge from './components/DailyChallenge';
-
+import LoadingScreen from './components/LoadingScreen';
 
 import { Page, Task, Exam, Doubt, Subject, Profile, Problem, ChatMessage } from './types';
 import { getCollection, addDocument, updateDocument, deleteDocument } from './services/supabaseService';
@@ -31,6 +31,7 @@ const App: React.FC = () => {
     const [activePage, setActivePage] = useState<Page>(Page.Dashboard);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [isInitialLoading, setIsInitialLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     // Data state
@@ -83,6 +84,11 @@ const App: React.FC = () => {
         } finally {
             setIsLoading(false);
         }
+    }, []);
+
+    // Handle initial loading completion
+    const handleLoadingComplete = useCallback(() => {
+        setIsInitialLoading(false);
     }, []);
 
     useEffect(() => {
@@ -341,12 +347,12 @@ const App: React.FC = () => {
                     onStartChallenge={() => setActivePage(Page.DailyChallenge)}
                 />;
             case Page.TodoList:
-                return <div className="p-4 md:p-6"><TaskList tasks={tasks} onAddTask={handleAddTask} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><TaskList tasks={tasks} onAddTask={handleAddTask} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} /></div>;
             case Page.ExamTracker:
-                return <div className="p-4 md:p-6"><ExamTracker exams={exams} onAddExam={handleAddExam} onUpdateExam={handleUpdateExam} onDeleteExam={handleDeleteExam} /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><ExamTracker exams={exams} onAddExam={handleAddExam} onUpdateExam={handleUpdateExam} onDeleteExam={handleDeleteExam} /></div>;
             case Page.SubjectNotes:
                  return (
-                    <div className="p-4 md:p-6">
+                    <div className="p-3 sm:p-4 md:p-6">
                         {selectedSubject ? (
                             <NoteEditor 
                                 subject={selectedSubject} 
@@ -365,7 +371,7 @@ const App: React.FC = () => {
                  );
             case Page.ProblemSolver:
                  return (
-                    <div className="p-4 md:p-6">
+                    <div className="p-3 sm:p-4 md:p-6">
                        {selectedProblem ? (
                             <ProblemView
                                 problem={selectedProblem}
@@ -384,36 +390,39 @@ const App: React.FC = () => {
                     </div>
                 );
             case Page.DailyChallenge:
-                return <div className="p-4 md:p-6"><DailyChallenge onBackToDashboard={() => setActivePage(Page.Dashboard)} /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><DailyChallenge onBackToDashboard={() => setActivePage(Page.Dashboard)} /></div>;
             case Page.PeriodicTable:
-                return <div className="p-4 md:p-6"><PeriodicTable /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><PeriodicTable /></div>;
             case Page.Calculator:
-                return <div className="p-4 md:p-6"><Calculator /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><Calculator /></div>;
             case Page.UnitConverter:
-                return <div className="p-4 md:p-6"><UnitConverter /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><UnitConverter /></div>;
             case Page.EquationBalancer:
-                return <div className="p-4 md:p-6"><EquationBalancer /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><EquationBalancer /></div>;
             case Page.PomodoroTimer:
-                return <div className="p-4 md:p-6"><PomodoroTimer timeLeft={timeLeft} isTimerActive={isTimerActive} timerMode={timerMode} workDuration={workDuration} breakDuration={breakDuration} onStart={handleStartTimer} onPause={handlePauseTimer} onReset={handleResetTimer} onSetDurations={handleSetDurations} /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><PomodoroTimer timeLeft={timeLeft} isTimerActive={isTimerActive} timerMode={timerMode} workDuration={workDuration} breakDuration={breakDuration} onStart={handleStartTimer} onPause={handlePauseTimer} onReset={handleResetTimer} onSetDurations={handleSetDurations} /></div>;
             case Page.Settings:
-                return <div className="p-4 md:p-6"><Settings profile={profile} onUpdateProfile={handleUpdateProfile} /></div>;
+                return <div className="p-3 sm:p-4 md:p-6"><Settings profile={profile} onUpdateProfile={handleUpdateProfile} /></div>;
             default:
                 return <div className="p-8 text-center"><h1 className="text-2xl font-bold">Welcome to {activePage}</h1><p>This page is under construction.</p></div>;
         }
     };
 
     return (
-        <div className="flex h-screen bg-brand-bg text-brand-text-primary font-sans">
-            <audio ref={timerAudioRef} src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb630cc098.mp3" preload="auto" />
-            <Sidebar activePage={activePage} setActivePage={setActivePage} isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-            <div className="flex-1 flex flex-col overflow-hidden">
-                <Header onMenuClick={() => setIsSidebarOpen(true)} profile={profile} />
-                <main className="flex-1 overflow-x-hidden overflow-y-auto">
-                    {renderPage()}
-                </main>
+        <>
+            <LoadingScreen isLoading={isInitialLoading} onComplete={handleLoadingComplete} />
+            <div className={`flex h-screen bg-brand-bg text-brand-text-primary font-sans transition-opacity duration-500 ${isInitialLoading ? 'opacity-0' : 'opacity-100'}`}>
+                <audio ref={timerAudioRef} src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb630cc098.mp3" preload="auto" />
+                <Sidebar activePage={activePage} setActivePage={setActivePage} isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
+                <div className="flex-1 flex flex-col overflow-hidden">
+                    <Header onMenuClick={() => setIsSidebarOpen(true)} profile={profile} />
+                    <main className="flex-1 overflow-x-hidden overflow-y-auto">
+                        {renderPage()}
+                    </main>
+                </div>
+                <ChatbotWidget onAddDoubt={handleAddDoubt} profile={profile} messages={chatMessages} setMessages={setChatMessages} />
             </div>
-            <ChatbotWidget onAddDoubt={handleAddDoubt} profile={profile} messages={chatMessages} setMessages={setChatMessages} />
-        </div>
+        </>
     );
 };
 
